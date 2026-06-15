@@ -66,7 +66,7 @@ export default FruitsSection;
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "#F3EFE7",
+  
     paddingTop: 20,
     paddingBottom: 10,
   },

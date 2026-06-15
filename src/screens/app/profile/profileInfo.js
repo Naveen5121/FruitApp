@@ -85,6 +85,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 20,
     justifyContent: 'space-between',
+    marginTop:45,
   },
 
   headerTitle: {
@@ -131,6 +132,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 3,
+    marginBottom:40,
   },
 
   buttonText: {

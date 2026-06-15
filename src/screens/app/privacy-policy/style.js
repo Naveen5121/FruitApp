@@ -5,13 +5,15 @@ var {width, height} = Dimensions.get('window');
 
 export default StyleSheet.create({
    header: {
+    backgroundColor: '#1E4D3B',
+    height: 80,
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 22,
-    borderBottomWidth: 1.2,
-    borderBottomColor: COLORS.BLACK,
+    paddingHorizontal: 20,
+    justifyContent: 'space-between',
+    marginTop:45,
   },
+  
   screenTitle: {
     fontFamily: FONT_FAMILY.PRIMARY_BOLD,
     fontSize: 20,

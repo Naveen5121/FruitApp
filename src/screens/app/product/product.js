@@ -1,4 +1,4 @@
-import React, { useState, useRef} from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   View,
   Text,
@@ -13,22 +13,104 @@ import {
 } from "react-native";
 import Feather from "react-native-vector-icons/Feather";
 import { useNavigation } from "@react-navigation/native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const { width } = Dimensions.get("window");
 
 const images = [
   "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=800&q=80",
   "https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=800&q=80",
-
 ];
 
 export default function ProductScreen() {
   const navigation = useNavigation();
+  const insets = useSafeAreaInsets();
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [quantity, setQuantity] = useState(0);
 
   const animation = useRef(new Animated.Value(0)).current;
+  const shimmerValue = useRef(new Animated.Value(0)).current;
 
+  const highlightScrollRef = useRef(null);
+
+  const highlightItems = [
+  "Farm Fresh",
+  "Naturally Sweet",
+  "Rich in Fiber",
+  "No Chemicals",
+];
+
+  /* HIGHLIGHTS TEXT ANIMATION */
+  const fullText = "HIGHLIGHTS";
+const letterAnimation = useRef(new Animated.Value(fullText.length)).current;
+const [displayText, setDisplayText] = useState(fullText);
+
+  /* SHIMMER ANIMATION */
+  useEffect(() => {
+    Animated.loop(
+      Animated.timing(shimmerValue, {
+        toValue: 1,
+        duration: 1500,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      })
+    ).start();
+  }, []);
+
+  const shimmerTranslate = shimmerValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [-150, 250],
+  });
+
+  /* AUTO REMOVE LETTERS */
+  useEffect(() => {
+  const listener = letterAnimation.addListener(({ value }) => {
+    const letters = Math.round(value);
+    setDisplayText(fullText.slice(0, letters));
+  });
+
+  Animated.timing(letterAnimation, {
+    toValue: 0,
+    duration: 2500,
+    easing: Easing.out(Easing.ease),
+    useNativeDriver: false,
+  }).start();
+
+  return () => letterAnimation.removeListener(listener);
+}, []);
+
+  /* CLICK TO REVEAL LETTERS */
+  const expandBadge = () => {
+  Animated.timing(letterAnimation, {
+    toValue: fullText.length,
+    duration: 800,
+    easing: Easing.out(Easing.ease),
+    useNativeDriver: false,
+  }).start();
+};
+
+  /* AUTO SCROLL HIGHLIGHTS */
+  useEffect(() => {
+  let scrollX = 0;
+
+  const autoScroll = setInterval(() => {
+    if (highlightScrollRef.current) {
+      scrollX += 1;
+
+      highlightScrollRef.current.scrollTo({
+        x: scrollX,
+        animated: false,
+      });
+
+      if (scrollX > 500) {
+        scrollX = 0;
+      }
+    }
+  }, 16);
+
+  return () => clearInterval(autoScroll);
+}, []);
   const handleAddToCart = () => {
     setQuantity(1);
 
@@ -41,14 +123,13 @@ export default function ProductScreen() {
   };
 
   const increaseQty = () => {
-    setQuantity(prev => prev + 1);
+    setQuantity((prev) => prev + 1);
   };
 
   const decreaseQty = () => {
     if (quantity > 1) {
-      setQuantity(prev => prev - 1);
+      setQuantity((prev) => prev - 1);
     } else {
-      // Reset to initial Add button
       Animated.timing(animation, {
         toValue: 0,
         duration: 250,
@@ -62,7 +143,6 @@ export default function ProductScreen() {
     outputRange: ["100%", "100%"],
   });
 
-
   const handleScroll = (event) => {
     const slide = Math.round(
       event.nativeEvent.contentOffset.x / (width - 32)
@@ -70,25 +150,24 @@ export default function ProductScreen() {
     setActiveIndex(slide);
   };
 
-
-
   return (
+    
     <SafeAreaView style={styles.container}>
-
       {/* HEADER */}
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: insets.top }]}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Feather name="arrow-left" size={22} color="#000" />
         </TouchableOpacity>
 
         <Text style={styles.headerTitle}>Fresh Red Apple</Text>
 
-        {/* Spacer to balance layout */}
         <View style={{ width: 22 }} />
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false}>
-
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 140 }}
+      >
         {/* IMAGE SLIDER */}
         <View style={styles.imageCard}>
           <ScrollView
@@ -107,7 +186,6 @@ export default function ProductScreen() {
             ))}
           </ScrollView>
 
-          {/* Pagination */}
           <View style={styles.pagination}>
             {images.map((_, index) => (
               <View
@@ -123,25 +201,50 @@ export default function ProductScreen() {
 
         {/* HIGHLIGHTS */}
         <View style={styles.highlightsRow}>
-          <View style={styles.highlightLabel}>
-            <Feather name="star" size={16} color="#1b5e20" />
-            <Text style={styles.highlightTitle}> Highlights</Text>
-          </View>
+          <TouchableOpacity onPress={expandBadge}>
+           <Animated.View
+                style={[
+                  styles.highlightBadge,
+                  {
+                    width: letterAnimation.interpolate({
+                      inputRange: [0, fullText.length],
+                      outputRange: [40, 140],
+                    }),
+                  },
+                ]}
+              >
+              <Text>✦</Text>
 
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            <View style={styles.highlightCard}>
-              <Text style={styles.highlightText}>Farm Fresh</Text>
-            </View>
-            <View style={styles.highlightCard}>
-              <Text style={styles.highlightText}>Naturally Sweet</Text>
-            </View>
-            <View style={styles.highlightCard}>
-              <Text style={styles.highlightText}>Rich in Fiber</Text>
-            </View>
-            <View style={styles.highlightCard}>
-              <Text style={styles.highlightText}>No Chemicals</Text>
-            </View>
-          </ScrollView>
+              <Text style={styles.highlightBadgeText}>
+                {displayText}
+              </Text>
+
+              <Animated.View
+                style={[
+                  styles.shimmerOverlay,
+                  {
+                    transform: [
+                      { translateX: shimmerTranslate },
+                      { skewX: "-20deg" },
+                    ],
+                  },
+                ]}
+              />
+            </Animated.View>
+          </TouchableOpacity>
+
+          <ScrollView
+              ref={highlightScrollRef}
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              scrollEnabled={false}
+            >
+              {[...highlightItems, ...highlightItems].map((item, index) => (
+                <View key={index} style={styles.highlightCard}>
+                  <Text style={styles.highlightText}>{item}</Text>
+                </View>
+              ))}
+            </ScrollView>
         </View>
 
         {/* DETAILS */}
@@ -160,30 +263,28 @@ export default function ProductScreen() {
 
           <Text style={styles.aboutText}>
             <Text style={styles.bold}>Why you'll love it: </Text>
-            Naturally sweet, juicy and crisp apples. Perfect for daily healthy snacking.
+            Naturally sweet, juicy and crisp apples.
           </Text>
 
           <Text style={styles.aboutText}>
             <Text style={styles.bold}>How to use: </Text>
-            Wash and eat fresh. Use in salads, desserts or smoothies.
+            Wash and eat fresh.
           </Text>
 
           <Text style={styles.aboutText}>
             <Text style={styles.bold}>Storage Information: </Text>
-            Store in refrigerator to maintain freshness.
+            Store in refrigerator.
           </Text>
         </View>
-
       </ScrollView>
 
-      {/* ADD TO CART */}
-      <View style={styles.bottomBar}>
-        <TouchableOpacity style={styles.cartButton}>
-          <Text style={styles.cartText}>Add to Cart</Text>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.bottomBar}>
+      {/* BOTTOM BAR */}
+      <View
+        style={[
+          styles.bottomBar,
+          { paddingBottom: insets.bottom + 10 },
+        ]}
+      >
         {quantity === 0 ? (
           <TouchableOpacity
             style={styles.cartButton}
@@ -192,9 +293,9 @@ export default function ProductScreen() {
             <Text style={styles.cartText}>Add to Cart</Text>
           </TouchableOpacity>
         ) : (
-          <Animated.View style={[styles.expandedContainer, { width: animatedWidth }]}>
-            
-            {/* VIEW CART BUTTON */}
+          <Animated.View
+            style={[styles.expandedContainer, { width: animatedWidth }]}
+          >
             <TouchableOpacity
               style={styles.viewCartButton}
               onPress={() => navigation.navigate("Cart")}
@@ -202,7 +303,6 @@ export default function ProductScreen() {
               <Text style={styles.viewCartText}>View Cart</Text>
             </TouchableOpacity>
 
-            {/* QUANTITY STEPPER */}
             <View style={styles.stepper}>
               <TouchableOpacity onPress={decreaseQty}>
                 <Text style={styles.stepperText}>−</Text>
@@ -217,37 +317,36 @@ export default function ProductScreen() {
           </Animated.View>
         )}
       </View>
-    
-
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  container: { flex: 1, backgroundColor: "#F3EFE7" },
+
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 16,
+    paddingBottom: 12,
     backgroundColor: "#F3EFE7",
   },
 
+  headerTitle: { fontSize: 18, fontWeight: "600" },
+
   imageCard: {
-    marginTop:10,
+    marginTop: 10,
     margin: 16,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#fff",
     borderRadius: 25,
     paddingVertical: 30,
     alignItems: "center",
   },
 
-  productImage: {
-    width: width - 32,
-    height: 250,
-    borderRadius:20,
-  },
+  productImage: { width: width - 32, height: 250 },
 
-  pagination: {
-    flexDirection: "row",
-    marginTop: 15,
-  },
+  pagination: { flexDirection: "row", marginTop: 15 },
 
   dot: {
     width: 8,
@@ -257,70 +356,69 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
   },
 
-  activeDot: {
-    backgroundColor: "#1b5e20",
-    width: 10,
-    height: 10,
-  },
+  activeDot: { backgroundColor: "#1b5e20", width: 10, height: 10 },
 
   highlightsRow: {
     flexDirection: "row",
     alignItems: "center",
     marginHorizontal: 16,
+    borderRadius:50,
   },
 
-  highlightLabel: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginRight: 10,
-  },
+  highlightBadge: {
+  flexDirection: "row",
+  alignItems: "center",
+  backgroundColor: "#E8F5E9",
+  paddingHorizontal: 12,
+  height: 50,
+  borderRadius: 5,
+  marginRight: 10,
+  overflow: "hidden",
+  borderWidth: 1,
+  borderColor: "#C8E6C9",
+},
 
-  highlightTitle: {
-    fontWeight: "600",
+  highlightBadgeText: {
+    fontSize: 12,
+    fontWeight: "800",
     color: "#1b5e20",
+    marginLeft: 6,
   },
 
+ shimmerOverlay: {
+  position: "absolute",
+  top: -10,
+  bottom: -10,
+  width: 80,
+  backgroundColor: "rgba(255,255,255,0.9)",
+  opacity: 0.6,
+},
   highlightCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#fff",
     paddingHorizontal: 15,
     paddingVertical: 8,
-    borderRadius: 20,
+    borderRadius: 12,
     marginRight: 10,
-    elevation: 2,
+    borderWidth: 1,
+    borderColor: "#E6E6E6",
   },
 
-  highlightText: {
-    fontSize: 13,
-  },
+  highlightText: { fontSize: 13, color: "#555" },
 
   detailsCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "#fff",
     borderRadius: 20,
     padding: 16,
     margin: 16,
   },
 
-  productName: {
-    fontSize: 20,
-    fontWeight: "700",
-  },
+  productName: { fontSize: 20, fontWeight: "700" },
 
-  weight: {
-    fontSize: 14,
-    color: "#666",
-    marginTop: 6,
-  },
+  weight: { fontSize: 14, color: "#666", marginTop: 6 },
 
-  priceRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginTop: 8,
-  },
+  priceRow: { flexDirection: "row", marginTop: 8 },
 
-  newPrice: {
-    fontSize: 20,
-    fontWeight: "bold",
-  },
+  newPrice: { fontSize: 20, fontWeight: "bold" },
 
   oldPrice: {
     fontSize: 14,
@@ -329,17 +427,9 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
 
-  divider: {
-    height: 1,
-    backgroundColor: "#E6E6E6",
-    marginVertical: 15,
-  },
+  divider: { height: 1, backgroundColor: "#E6E6E6", marginVertical: 15 },
 
-  aboutTitle: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 8,
-  },
+  aboutTitle: { fontSize: 16, fontWeight: "600", marginBottom: 8 },
 
   aboutText: {
     fontSize: 13,
@@ -348,49 +438,14 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
 
-  bold: {
-    fontWeight: "600",
-  },
+  bold: { fontWeight: "600" },
 
   bottomBar: {
-    padding: 16,
-    backgroundColor: "#F3EFE7",
-  },
-
-  cartButton: {
-    backgroundColor: "#1b5e20",
-    paddingVertical: 15,
-    borderRadius: 25,
-    alignItems: "center",
-  },
-
-  cartText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-
-  header: {
-    marginTop:20,
-  flexDirection: "row",
-  alignItems: "center",
-  justifyContent: "space-between",
-  paddingHorizontal: 16,
-  paddingVertical: 12,
-  backgroundColor: "#F3EFE7",
-},
-
-headerTitle: {
-  marginRight:160,
-  fontSize: 18,
-  fontWeight: "600",
-},
-
- bottomBar: {
     position: "absolute",
     bottom: 0,
     width: "100%",
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingTop: 10,
     backgroundColor: "#fff",
   },
 
@@ -401,11 +456,7 @@ headerTitle: {
     alignItems: "center",
   },
 
-  cartText: {
-    color: "#fff",
-    fontSize: 16,
-    fontWeight: "600",
-  },
+  cartText: { color: "#fff", fontSize: 16, fontWeight: "600" },
 
   expandedContainer: {
     flexDirection: "row",
@@ -422,10 +473,7 @@ headerTitle: {
     marginRight: 10,
   },
 
-  viewCartText: {
-    color: "#0A5C36",
-    fontWeight: "600",
-  },
+  viewCartText: { color: "#0A5C36", fontWeight: "600" },
 
   stepper: {
     flexDirection: "row",

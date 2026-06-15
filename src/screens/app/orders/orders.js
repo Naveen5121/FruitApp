@@ -55,6 +55,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 20,
     justifyContent: 'space-between',
+    marginTop:50,
   },
 
   headerTitle: {

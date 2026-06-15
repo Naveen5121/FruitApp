@@ -1,4 +1,3 @@
-// style.js
 import { StyleSheet } from 'react-native';
 import { COLORS } from '../../../../../constants/colors';
 import { FONT_FAMILY } from '../../../../../constants/font-family';
@@ -7,9 +6,26 @@ export default StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.WHITE,
-    paddingHorizontal: 18,
-    paddingTop: 20,
   },
+
+  /* HEADER */
+  header: {
+    backgroundColor: '#1E4D3B',
+    height: 80,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    
+  },
+
+  screenTitle: {
+    fontFamily: FONT_FAMILY.PRIMARY_BOLD,
+    fontSize: 20,
+    color: COLORS.WHITE,
+  },
+
+  /* INPUT CARDS */
 
   inputCard: {
     flexDirection: 'row',
@@ -19,6 +35,7 @@ export default StyleSheet.create({
     paddingHorizontal: 16,
     borderRadius: 18,
     marginBottom: 14,
+    marginTop:5,
   },
 
   icon: {
@@ -33,6 +50,7 @@ export default StyleSheet.create({
   },
 
   /* ADDRESS TYPE BUTTONS */
+
   addrTypeActive: {
     flex: 1,
     marginRight: 10,
@@ -70,8 +88,9 @@ export default StyleSheet.create({
   },
 
   /* SAVE BUTTON */
+
   saveBtn: {
-    backgroundColor: '#0B5D3B', // dark green
+    backgroundColor: '#0B5D3B',
     borderRadius: 22,
     paddingVertical: 14,
     alignItems: 'center',

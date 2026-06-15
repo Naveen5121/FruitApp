@@ -59,6 +59,7 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
     borderBottomLeftRadius: 25,
     borderBottomRightRadius: 25,
+    
   },
   topRow: {
     flexDirection: 'row',
@@ -72,6 +73,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 20,
     fontSize: 12,
+    marginTop:10,
     marginBottom: 6,
   },
   addressRow: {

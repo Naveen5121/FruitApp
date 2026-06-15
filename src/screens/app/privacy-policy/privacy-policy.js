@@ -16,7 +16,7 @@ export default function PrivacyPolicy({ navigation }) {
       <View style={styles.header}>
         <Text style={styles.screenTitle}>Privacy Policy</Text>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Feather name="arrow-left" size={24} color={COLORS.BLACK} />
+          <Feather name="arrow-left" size={24} color={COLORS.WHITE} />
         </TouchableOpacity>
       </View>
 
@@ -36,17 +36,18 @@ export default function PrivacyPolicy({ navigation }) {
 
 const styles = StyleSheet.create({
   header: {
+    backgroundColor: '#1E4D3B',
+    height: 80,
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 22,
-    borderBottomWidth: 1.2,
-    borderBottomColor: COLORS.BLACK,
+    paddingHorizontal: 20,
+    justifyContent: 'space-between',
+    marginTop:45,
   },
   screenTitle: {
     fontFamily: FONT_FAMILY.PRIMARY_BOLD,
     fontSize: 20,
-    color: COLORS.BLACK,
+    color: COLORS.WHITE,
   },
   card: {
     backgroundColor: '#fdf4ec',

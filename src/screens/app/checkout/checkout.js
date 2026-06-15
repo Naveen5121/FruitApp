@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    marginTop:25,
+    marginTop:50,
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 20,

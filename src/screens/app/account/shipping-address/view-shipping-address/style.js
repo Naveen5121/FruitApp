@@ -9,6 +9,12 @@ export default StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.WHITE,
+    
+  },
+  screenTitle: {
+    fontFamily: FONT_FAMILY.PRIMARY_BOLD,
+    fontSize: 20,
+    color: 'white',
   },
 
   card: {
@@ -17,6 +23,7 @@ export default StyleSheet.create({
     padding: 20,
     marginBottom: 15,
     elevation: 2,
+    marginTop:10,
   },
 
   cardHeader: {
@@ -57,6 +64,15 @@ export default StyleSheet.create({
     fontFamily: FONT_FAMILY.PRIMARY_MEDIUM,
     color: COLORS.BLACK,
   },
+ header: {
+    backgroundColor: '#1E4D3B',
+    height: 80,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    justifyContent: 'space-between',
+    marginTop:45,
+  },
 
   addBtn: {
     position: 'absolute',
@@ -69,5 +85,6 @@ export default StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 5,
+    marginBottom:50,
   },
 });

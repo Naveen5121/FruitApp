@@ -37,6 +37,15 @@ export default function ViewShippingAddress({ navigation }) {
 
   return (
     <View style={styles.container}>
+
+       {/* HEADER */}
+      <View style={styles.header}>
+        <Text style={styles.screenTitle}>Addresses</Text>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <Feather name="arrow-left" size={24} color={'white'} />
+        </TouchableOpacity>
+      </View>
+
       {addrList.length === 0 ? (
         <Text style={{ textAlign: 'center', marginTop: 50 }}>No Addresses Saved!</Text>
       ) : (

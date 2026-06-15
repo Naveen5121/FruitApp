@@ -8,17 +8,23 @@ import FruitsSection from './comp/Fruitsection';
 import FestivalCard from './comp/festivalbanner';
 import FestivalPromos from './comp/festivalPromos';
 import PromoBanners2 from './comp/promobanners2';
+import SeasonBestPick from './comp/seasonbestpick'
+import ShopByType from './comp/shopbytype';
+import HandPicked from './comp/handpicked';
+import Beverages from './comp/beverages';
 
 const HomeScreen = () => {
   return (
     <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
       <Header />
+      <SeasonBestPick/>
       <BannerCarousel/>
-      <PromoBanners/>
-      <FestivalCard/>
-      <PromoBanners2/>
+      <ShopByType/>
+      <HandPicked/>
+      <BannerCarousel/>
       <BestSeller/>
-      <FruitsSection/>
+      <PromoBanners/>
+      <Beverages/>
       <FestivalPromos/>
     </ScrollView>
   );

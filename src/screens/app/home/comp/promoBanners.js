@@ -103,7 +103,7 @@ export default PromoBanners;
 const styles = StyleSheet.create({
   container: {
     paddingVertical: 16,
-    backgroundColor: COLORS.background,
+    
   },
   scrollContent: {
     paddingHorizontal: 16,
@@ -115,15 +115,13 @@ const styles = StyleSheet.create({
     backgroundColor: "#E8F5EC", // soft green
     borderWidth: 0.5,
     borderColor: "rgba(0,0,0,0.05)",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
     elevation: 4,
+    marginBottom:10,
   },
   bannerContent: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent:'center',
     padding: 16,
   },
   bannerLogo: {
@@ -132,6 +130,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     marginRight: 12,
     backgroundColor: "#FFFFFF",
+    alignSelf:'center',
   },
   bannerText: {
     flex: 1,

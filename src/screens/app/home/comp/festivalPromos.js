@@ -30,6 +30,6 @@ export default FestivalPromos;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F3EFE7",
+    
   },
 });

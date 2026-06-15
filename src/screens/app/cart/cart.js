@@ -5,18 +5,23 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
-  SafeAreaView,
   Image,
 } from "react-native";
 import Feather from "react-native-vector-icons/Feather";
 import BestSeller from "../home/comp/bestSellerCard";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import PromoBanners2 from "../home/comp/promobanners2";
+import Missing from '../home/comp/missing';
 
 export default function CartScreen({ navigation }) {
+
+  const insets = useSafeAreaInsets();
+
   return (
     <SafeAreaView style={styles.container}>
-      
+
       {/* HEADER */}
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: insets.top }]}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Feather name="arrow-left" size={22} color="#000" />
         </TouchableOpacity>
@@ -29,7 +34,10 @@ export default function CartScreen({ navigation }) {
         <Feather name="chevron-down" size={20} color="#000" />
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 140 }}
+      >
 
         {/* REVIEW ITEMS */}
         <View style={styles.card}>
@@ -71,8 +79,12 @@ export default function CartScreen({ navigation }) {
             <Text style={styles.addMore}>Add more items</Text>
           </Text>
         </View>
+
+        <Missing />
+        <PromoBanners2/>
         <BestSeller/>
-        {/* YOUR BILL */}
+
+        {/* BILL */}
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>YOUR BILL</Text>
 
@@ -111,20 +123,25 @@ export default function CartScreen({ navigation }) {
           </View>
         </View>
 
-        {/* DELIVERY INSTRUCTIONS */}
-        
-
         <View style={{ height: 120 }} />
       </ScrollView>
 
       {/* BOTTOM BAR */}
-      <View style={styles.bottomBar}>
+      <View
+        style={[
+          styles.bottomBar,
+          { paddingBottom: insets.bottom + 10 },
+        ]}
+      >
         <View>
           <Text style={styles.bottomPrice}>₹30</Text>
           <Text style={styles.viewBreakup}>View Breakup</Text>
         </View>
 
-        <TouchableOpacity style={styles.addressButton} onPress={() => navigation.navigate("Checkout")}>
+        <TouchableOpacity
+          style={styles.addressButton}
+          onPress={() => navigation.navigate("Checkout")}
+        >
           <Text style={styles.addressButtonText}>Proceed To Pay</Text>
         </TouchableOpacity>
       </View>
@@ -133,21 +150,21 @@ export default function CartScreen({ navigation }) {
   );
 }
 
-
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
     backgroundColor: "#F3EFE7",
   },
 
   header: {
-    marginTop:25,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingHorizontal: 25,
+    paddingBottom: 14,
     backgroundColor: "#F3EFE7",
+    marginTop:-20,
   },
 
   deliveryText: {
@@ -282,23 +299,14 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
 
-  instructionBox: {
-    width: 100,
-    height: 100,
-    borderRadius: 12,
-    backgroundColor: "#F3EFE7",
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: 12,
-  },
-
   bottomBar: {
     position: "absolute",
     bottom: 0,
     left: 0,
     right: 0,
     backgroundColor: "#fff",
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingTop: 12,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
@@ -325,4 +333,5 @@ const styles = StyleSheet.create({
     color: "#fff",
     fontWeight: "600",
   },
+
 });

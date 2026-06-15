@@ -46,11 +46,42 @@ react {
     // extraPackagerArgs = []
 
     /* Hermes Commands */
+    if ((findProperty("hermesEnabled") ?: "true").toString().toBoolean()) {
+        def osName = System.getProperty("os.name").toLowerCase()
+        def hermesCandidates
+        if (osName.contains("windows")) {
+            hermesCandidates = [
+                "../../node_modules/react-native/sdks/hermesc/win64-bin/hermesc.exe",
+                "../../node_modules/hermes-compiler/hermesc/win64-bin/hermesc.exe"
+            ]
+        } else if (osName.contains("mac")) {
+            hermesCandidates = [
+                "../../node_modules/react-native/sdks/hermesc/osx-bin/hermesc",
+                "../../node_modules/hermes-compiler/hermesc/osx-bin/hermesc"
+            ]
+        } else {
+            hermesCandidates = [
+                "../../node_modules/react-native/sdks/hermesc/linux64-bin/hermesc",
+                "../../node_modules/hermes-compiler/hermesc/linux64-bin/hermesc"
+            ]
+        }
+
+        def resolvedHermes = hermesCandidates.find { file(it).exists() }
+        if (resolvedHermes != null) {
+            hermesCommand = file(resolvedHermes).absolutePath
+        } else {
+            throw new GradleException(
+                "Hermes compiler not found. Run npm install in project root. Checked: " +
+                hermesCandidates.collect { file(it).absolutePath }.join(", ")
+            )
+        }
+    }
     //   The hermes compiler command to run. By default it is 'hermesc'
     // hermesCommand = "$rootDir/my-custom-hermesc/bin/hermesc"
     //
     //   The list of flags to pass to the Hermes compiler. By default is "-O", "-output-source-map"
     // hermesFlags = ["-O", "-output-source-map"]
+
 
     /* Autolinking */
     

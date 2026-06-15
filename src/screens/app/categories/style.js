@@ -16,6 +16,7 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
     alignItems: "center",
     height: 45,
+    marginTop:20,
   },
 
   searchInput: {

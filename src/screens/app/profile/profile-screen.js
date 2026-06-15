@@ -153,8 +153,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#F3EFE7',
   },
 
+
+  
   header: {
-    marginTop: 25,
+    marginTop: 40,
     flexDirection: 'row',
     justifyContent: 'space-between',
     padding: 22,

@@ -74,7 +74,7 @@ const BestSeller = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>Best Sellers</Text>
+      <Text style={styles.heading}>Frozen Fruits</Text>
 
       <FlatList
         data={bestSellerData}
@@ -92,7 +92,7 @@ export default BestSeller;
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 20,
+    marginTop: 10,
   },
 
   heading: {

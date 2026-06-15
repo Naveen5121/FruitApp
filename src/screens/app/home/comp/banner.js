@@ -40,7 +40,7 @@ const AnimatedDot = memo(({ isActive }) => {
           }),
           backgroundColor: dotAnim.interpolate({
             inputRange: [0, 1],
-            outputRange: ["#DADADA", COLORS.primary],
+            outputRange: ["#DADADA", "#35822c"],
           }),
         },
       ]}
@@ -134,6 +134,24 @@ const BannerCarousel = () => {
 
   const keyExtractor = useCallback((item) => item.id, []);
 
+  const currentIndex = useRef(0);
+
+React.useEffect(() => {
+  const interval = setInterval(() => {
+    currentIndex.current =
+      (currentIndex.current + 1) % BANNERS.length;
+
+    flatListRef.current?.scrollToIndex({
+      index: currentIndex.current,
+      animated: true,
+    });
+
+    setActiveIndex(currentIndex.current);
+  }, 2000);
+
+  return () => clearInterval(interval);
+}, []);
+
   return (
     <View style={styles.container}>
       <FlatList
@@ -145,6 +163,8 @@ const BannerCarousel = () => {
         showsHorizontalScrollIndicator={false}
         snapToInterval={BANNER_WIDTH + 16}
         decelerationRate="fast"
+        scrollEventThrottle={16}
+        onScrollToIndexFailed={()=>{}}
         contentContainerStyle={styles.listContent}
         renderItem={renderItem}
         onViewableItemsChanged={onViewableItemsChanged}
@@ -183,20 +203,18 @@ const styles = StyleSheet.create({
   },
   card: {
     width: BANNER_WIDTH,
-    backgroundColor: "#DFF3E6",
+    backgroundColor: "#edf4e8",
     borderRadius: 20,
     padding: 24,
     marginRight: 16,
     flexDirection: "row",
     alignItems: "center",
-    overflow: "hidden",
-    borderWidth: 0.5,
-    borderColor: "rgba(0, 0, 0, 0.05)",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
-    shadowRadius: 12,
+    overflow:'hidden',
+    borderWidth: 0.2,
+    borderColor: "rgba(255, 255, 255, 0.05)",
     elevation: 6,
+    marginBottom:10,
+    marginTop:10,
   },
   textContainer: {
     flex: 1,
@@ -224,10 +242,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignSelf: "flex-start",
     marginTop: 4,
-    shadowColor: COLORS.primary,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.3,
-    shadowRadius: 6,
+   
     elevation: 4,
     borderWidth: 0.5,
     borderColor: COLORS.primaryDark,
@@ -249,6 +264,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 10,
     gap: 5,
+    color:'#ffffff'
   },
   dot: {
     height: 6,

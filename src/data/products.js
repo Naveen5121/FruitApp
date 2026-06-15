@@ -19,3 +19,29 @@ export const BANNERS = [
     image: 'https://images.unsplash.com/photo-1582281298055-e25b84a30b0b',
   },
 ];
+
+
+
+// data.js
+export const productData = {
+  id: 1,
+  name: "Fresh Red Apple",
+  weight: "1 Kg",
+  price: 149,
+  oldPrice: 199,
+  images: [
+    "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=800&q=80",
+    "https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?w=800&q=80",
+  ],
+  highlights: [
+    "Farm Fresh",
+    "Naturally Sweet",
+    "Rich in Fiber",
+    "No Chemicals",
+  ],
+  about: {
+    love: "Naturally sweet, juicy and crisp apples. Perfect for daily healthy snacking.",
+    use: "Wash and eat fresh. Use in salads, desserts or smoothies.",
+    storage: "Store in refrigerator to maintain freshness.",
+  },
+};

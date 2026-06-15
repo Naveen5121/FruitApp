@@ -11,7 +11,7 @@ export default function AboutUs({ navigation }) {
       <View style={styles.header}>
         <Text style={styles.screenTitle}>About Us</Text>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Feather name="arrow-left" size={24} color={COLORS.BLACK} />
+          <Feather name="arrow-left" size={24} color={COLORS.WHITE} />
         </TouchableOpacity>
       </View>
 
